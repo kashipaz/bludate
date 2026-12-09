@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en" data-page-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BluDate Playground</title>
+  <link rel="stylesheet" href="../src/ui/bludate.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --page-bg: #f4f7fb;
+      --page-surface: #ffffff;
+      --page-surface-soft: #f8fafc;
+      --page-border: #dfe6ef;
+      --page-text: #0f172a;
+      --page-muted: #64748b;
+      --page-primary: #2563eb;
+      --page-primary-soft: #dbeafe;
+      --page-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --page-radius: 18px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html[data-page-theme="dark"] {
+      color-scheme: dark;
+      --page-bg: #07111f;
+      --page-surface: #0f172a;
+      --page-surface-soft: #111c31;
+      --page-border: #263449;
+      --page-text: #e2e8f0;
+      --page-muted: #94a3b8;
+      --page-primary: #60a5fa;
+      --page-primary-soft: #1e3a5f;
+      --page-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--page-text);
+      background:
+        radial-gradient(circle at 12% 0%, var(--page-primary-soft), transparent 32rem),
+        var(--page-bg);
+      font-size: 14px;
+      line-height: 1.5;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .page-shell {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--page-primary);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin-bottom: 0;
+      color: var(--page-muted);
+      font-size: 15px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(330px, 0.88fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .card {
+      padding: 18px;
+      background: var(--page-surface);
+      border: 1px solid var(--page-border);
+      border-radius: var(--page-radius);
+      box-shadow: var(--page-shadow);
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-head span {
+      color: var(--page-muted);
+      font-size: 12px;
+    }
+
+    .field-label,
+    .control > span,
+    .color-control > span,
+    .range-control > span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--page-muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .date-input,
+    .control input,
+    .control select,
+    .color-control input {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 10px;
+      color: var(--page-text);
+      background: var(--page-surface-soft);
+      border: 1px solid var(--page-border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 120ms ease, box-shadow 120ms ease, background 120ms ease;
+    }
+
+    .date-input:focus,
+    .control input:focus,
+    .control select:focus,
+    .color-control input:focus {
+      border-color: var(--page-primary);
+      box-shadow: 0 0 0 3px var(--page-primary-soft);
+    }
+
+    .preset-row,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .preset-button,
+    .ghost-button,
+    .action-button {
+      min-height: 36px;
+      padding: 8px 12px;
+      color: var(--page-text);
+      background: var(--page-surface-soft);
+      border: 1px solid var(--page-border);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 650;
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease;
+    }
+
+    .preset-button:hover,
+    .ghost-button:hover,
+    .action-button:hover {
+      border-color: var(--page-primary);
+      background: var(--page-primary-soft);
+    }
+
+    .preset-button:active,
+    .ghost-button:active,
+    .action-button:active {
+      transform: translateY(1px);
+    }
+
+    .action-button.primary {
+      color: #ffffff;
+      background: var(--page-primary);
+      border-color: var(--page-primary);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .inspector-item {
+      min-width: 0;
+      padding: 10px;
+      background: var(--page-surface-soft);
+      border: 1px solid var(--page-border);
+      border-radius: 12px;
+    }
+
+    .inspector-item span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--page-muted);
+      font-size: 11px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .inspector-item code {
+      display: block;
+      overflow: hidden;
+      color: var(--page-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .json-output {
+      max-height: 320px;
+      margin: 0;
+      padding: 14px;
+      overflow: auto;
+      color: #dbeafe;
+      background: #0b1220;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      tab-size: 2;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .control {
+      min-width: 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 8px 10px;
+      color: var(--page-text);
+      background: var(--page-surface-soft);
+      border: 1px solid var(--page-border);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .toggle-row input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--page-primary);
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--page-border);
+    }
+
+    .color-control input {
+      height: 38px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .range-control {
+      grid-column: 1 / -1;
+    }
+
+    .range-control input {
+      width: 100%;
+      accent-color: var(--page-primary);
+    }
+
+    .range-value {
+      color: var(--page-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .theme-reset {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 980px) {
+      .dashboard {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .page-header {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page-shell {
+        padding: 20px 14px 36px;
+      }
+
+      .config-grid,
+      .toggle-grid,
+      .inspector-grid,
+      .theme-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .range-control,
+      .theme-reset {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">BluDate Playground</p>
+        <h1>Jalali and Gregorian date picking, without dependencies.</h1>
+        <p class="subtitle">Tune every option, preview the popover, and inspect the exact payload your application receives. The playground updates live as you type.</p>
+      </div>
+      <button id="page-theme-toggle" class="ghost-button" type="button">Dark preview</button>
+    </header>
+
+    <main class="dashboard">
+      <section class="column">
+        <section class="card">
+          <div class="card-head">
+            <h2>Live picker</h2>
+            <span>Focus or click the field</span>
+          </div>
+          <label class="field-label" for="date-input">Selected value</label>
+          <input id="date-input" class="date-input" type="text" autocomplete="off" placeholder="Select a date">
+          <div class="preset-row">
+            <button class="preset-button" type="button" data-preset="erp">Jalali UI → Gregorian Output (ERP Mode)</button>
+            <button class="preset-button" type="button" data-preset="jalali">Jalali UI → Jalali Output</button>
+            <button class="preset-button" type="button" data-preset="gregorian">Gregorian UI → Gregorian Output (English)</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Output inspector</h2>
+            <span>Live payload</span>
+          </div>
+          <div class="inspector-grid">
+            <div class="inspector-item">
+              <span>display</span>
+              <code id="out-display">—</code>
+            </div>
+            <div class="inspector-item">
+              <span>output</span>
+              <code id="out-output">—</code>
+            </div>
+            <div class="inspector-item">
+              <span>gregorian.formatted</span>
+              <code id="out-gregorian">—</code>
+            </div>
+            <div class="inspector-item">
+              <span>jalali.formatted</span>
+              <code id="out-jalali">—</code>
+            </div>
+          </div>
+          <pre id="out-json" class="json-output">null</pre>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Programmatic API</h2>
+            <span>Exercise the public methods</span>
+          </div>
+          <div class="button-row">
+            <button id="api-open" class="action-button primary" type="button">Open</button>
+            <button id="api-close" class="action-button" type="button">Close</button>
+            <button id="api-today" class="action-button" type="button">Set Today</button>
+            <button id="api-clear" class="action-button" type="button">Clear</button>
+            <button id="api-sample" class="action-button" type="button">Set Sample Date</button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="column">
+        <section class="card">
+          <div class="card-head">
+            <h2>Configuration</h2>
+            <span>All options update live</span>
+          </div>
+          <div class="config-grid">
+            <label class="control">
+              <span>Calendar</span>
+              <select id="opt-calendar" data-option="calendar">
+                <option value="jalali">Jalali</option>
+                <option value="gregorian">Gregorian</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>Output calendar</span>
+              <select id="opt-output-calendar" data-option="outputCalendar">
+                <option value="gregorian">Gregorian</option>
+                <option value="jalali">Jalali</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>Mode</span>
+              <select id="opt-mode" data-option="mode">
+                <option value="single">Single</option>
+                <option value="range">Range</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>Persian numerals</span>
+              <select id="opt-persian-numerals" data-option="persianNumerals">
+                <option value="auto">Auto</option>
+                <option value="true">True</option>
+                <option value="false">False</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>RTL</span>
+              <select id="opt-rtl" data-option="rtl">
+                <option value="auto">Auto</option>
+                <option value="true">True</option>
+                <option value="false">False</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>Theme</span>
+              <select id="opt-theme" data-option="theme">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="auto">Auto</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>Locale</span>
+              <select id="opt-locale" data-option="locale">
+                <option value="auto">Auto</option>
+                <option value="fa">فارسی</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>First day of week</span>
+              <select id="opt-first-day" data-option="firstDayOfWeek">
+                <option value="auto">Auto</option>
+                <option value="6">Saturday (6)</option>
+                <option value="0">Sunday (0)</option>
+                <option value="1">Monday (1)</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>Display format</span>
+              <input id="opt-display-format" data-option="displayFormat" type="text" placeholder="YYYY/MM/DD">
+            </label>
+            <label class="control">
+              <span>Output format</span>
+              <input id="opt-output-format" data-option="outputFormat" type="text" placeholder="YYYY-MM-DD">
+            </label>
+            <label class="control">
+              <span>Range separator</span>
+              <input id="opt-range-separator" data-option="rangeSeparator" type="text" value=" - ">
+            </label>
+            <label class="control">
+              <span>Minimum date</span>
+              <input id="opt-min-date" data-option="minDate" type="text" placeholder="1403/01/01">
+            </label>
+            <label class="control">
+              <span>Maximum date</span>
+              <input id="opt-max-date" data-option="maxDate" type="text" placeholder="1403/12/29">
+            </label>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle-row">
+              <input id="opt-enable-time" data-option="enableTime" type="checkbox">
+              Enable time
+            </label>
+            <label class="toggle-row">
+              <input id="opt-normalize-input" data-option="normalizeInput" type="checkbox" checked>
+              Normalize input
+            </label>
+            <label class="toggle-row">
+              <input id="opt-show-today" data-option="showTodayButton" type="checkbox" checked>
+              Show Today button
+            </label>
+            <label class="toggle-row">
+              <input id="opt-show-clear" data-option="showClearButton" type="checkbox" checked>
+              Show Clear button
+            </label>
+            <label class="toggle-row">
+              <input id="opt-close-on-select" data-option="closeOnSelect" type="checkbox" checked>
+              Close on select
+            </label>
+            <label class="toggle-row">
+              <input id="opt-allow-manual" data-option="allowManualInput" type="checkbox" checked>
+              Allow manual input
+            </label>
+          </div>
+
+          <div class="theme-grid">
+            <label class="color-control">
+              <span>Primary</span>
+              <input id="theme-primary" type="color" value="#2563eb">
+            </label>
+            <label class="color-control">
+              <span>Background</span>
+              <input id="theme-bg" type="color" value="#ffffff">
+            </label>
+            <label class="color-control">
+              <span>Text</span>
+              <input id="theme-text" type="color" value="#0f172a">
+            </label>
+            <label class="color-control">
+              <span>Border</span>
+              <input id="theme-border" type="color" value="#e2e8f0">
+            </label>
+            <label class="range-control">
+              <span>Radius <span id="theme-radius-value" class="range-value">12px</span></span>
+              <input id="theme-radius" type="range" min="0" max="24" value="12">
+            </label>
+            <button id="theme-reset" class="ghost-button theme-reset" type="button">Reset Theme</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module">
+    import BluDate from '../src/index.js';
+
+    const byId = (id) => document.getElementById(id);
+    const textOrNull = (value) => value.trim() === '' ? null : value.trim();
+
+    function collectOptions() {
+      const persianNumerals = byId('opt-persian-numerals').value;
+      const rtl = byId('opt-rtl').value;
+      const firstDayOfWeek = byId('opt-first-day').value;
+      return {
+        calendar: byId('opt-calendar').value,
+        outputCalendar: byId('opt-output-calendar').value,
+        mode: byId('opt-mode').value,
+        enableTime: byId('opt-enable-time').checked,
+        persianNumerals: persianNumerals === 'auto' ? null : persianNumerals === 'true',
+        normalizeInput: byId('opt-normalize-input').checked,
+        showTodayButton: byId('opt-show-today').checked,
+        showClearButton: byId('opt-show-clear').checked,
+        closeOnSelect: byId('opt-close-on-select').checked,
+        allowManualInput: byId('opt-allow-manual').checked,
+        rtl: rtl === 'auto' ? 'auto' : rtl === 'true',
+        theme: byId('opt-theme').value,
+        locale: byId('opt-locale').value,
+        firstDayOfWeek: firstDayOfWeek === 'auto' ? null : Number(firstDayOfWeek),
+        displayFormat: textOrNull(byId('opt-display-format').value),
+        outputFormat: textOrNull(byId('opt-output-format').value),
+        rangeSeparator: byId('opt-range-separator').value || ' - ',
+        minDate: textOrNull(byId('opt-min-date').value),
+        maxDate: textOrNull(byId('opt-max-date').value),
+        onChange: () => refreshInspector()
+      };
+    }
+
+    const picker = new BluDate('#date-input', {
+      ...collectOptions(),
+      initialDate: new Date()
+    });
+
+    function formatPayloadField(result, key, separator) {
+      if (!result) {
+        return '—';
+      }
+      if (result.start) {
+        const start = result.start[key].formatted;
+        const end = result.end ? result.end[key].formatted : '';
+        return end ? `${start}${separator}${end}` : start;
+      }
+      return result[key].formatted;
+    }
+
+    function refreshInspector() {
+      const result = picker.getDate();
+      const separator = picker.state.resolvedOptions.rangeSeparator || ' - ';
+      byId('out-display').textContent = result ? result.display : '—';
+      byId('out-output').textContent = result ? result.output : '—';
+      byId('out-gregorian').textContent = formatPayloadField(result, 'gregorian', separator);
+      byId('out-jalali').textContent = formatPayloadField(result, 'jalali', separator);
+      byId('out-json').textContent = result ? JSON.stringify(result, null, 2) : 'null';
+    }
+
+    function applyOptions() {
+      picker.updateOptions(collectOptions());
+      refreshInspector();
+    }
+
+    document.querySelectorAll('[data-option]').forEach((control) => {
+      control.addEventListener('input', applyOptions);
+      control.addEventListener('change', applyOptions);
+    });
+
+    const presets = {
+      erp: {
+        calendar: 'jalali',
+        outputCalendar: 'gregorian',
+        mode: 'single',
+        enableTime: false,
+        persianNumerals: 'auto',
+        normalizeInput: true,
+        showTodayButton: true,
+        showClearButton: true,
+        closeOnSelect: true,
+        allowManualInput: true,
+        rtl: 'auto',
+        theme: 'light',
+        locale: 'auto',
+        firstDayOfWeek: 'auto',
+        displayFormat: '',
+        outputFormat: '',
+        rangeSeparator: ' - ',
+        minDate: '',
+        maxDate: ''
+      },
+      jalali: {
+        calendar: 'jalali',
+        outputCalendar: 'jalali',
+        mode: 'single',
+        enableTime: false,
+        persianNumerals: 'auto',
+        normalizeInput: true,
+        showTodayButton: true,
+        showClearButton: true,
+        closeOnSelect: true,
+        allowManualInput: true,
+        rtl: 'auto',
+        theme: 'light',
+        locale: 'auto',
+        firstDayOfWeek: 'auto',
+        displayFormat: '',
+        outputFormat: '',
+        rangeSeparator: ' - ',
+        minDate: '',
+        maxDate: ''
+      },
+      gregorian: {
+        calendar: 'gregorian',
+        outputCalendar: 'gregorian',
+        mode: 'single',
+        enableTime: false,
+        persianNumerals: 'false',
+        normalizeInput: true,
+        showTodayButton: true,
+        showClearButton: true,
+        closeOnSelect: true,
+        allowManualInput: true,
+        rtl: 'false',
+        theme: 'light',
+        locale: 'en',
+        firstDayOfWeek: '0',
+        displayFormat: '',
+        outputFormat: '',
+        rangeSeparator: ' - ',
+        minDate: '',
+        maxDate: ''
+      }
+    };
+
+    function applyPreset(name) {
+      const preset = presets[name];
+      if (!preset) {
+        return;
+      }
+      Object.entries(preset).forEach(([key, value]) => {
+        const control = document.querySelector(`[data-option="${key}"]`);
+        if (!control) {
+          return;
+        }
+        if (control.type === 'checkbox') {
+          control.checked = Boolean(value);
+        } else {
+          control.value = value;
+        }
+      });
+      applyOptions();
+    }
+
+    document.querySelectorAll('[data-preset]').forEach((button) => {
+      button.addEventListener('click', () => applyPreset(button.dataset.preset));
+    });
+
+    byId('api-open').addEventListener('click', () => picker.open());
+    byId('api-close').addEventListener('click', () => picker.close());
+    byId('api-today').addEventListener('click', () => picker.setDate(new Date()));
+    byId('api-clear').addEventListener('click', () => picker.clear());
+    byId('api-sample').addEventListener('click', () => {
+      const resolved = picker.state.resolvedOptions;
+      const time = resolved.enableTime ? ' 10:30' : '';
+      if (resolved.mode === 'range') {
+        picker.setDate(resolved.calendar === 'jalali'
+          ? `1403/01/01${time} - 1403/01/05${time}`
+          : `2026-12-09${time} - 2026-12-15${time}`);
+      } else {
+        picker.setDate(resolved.calendar === 'jalali'
+          ? `1403/01/01${time}`
+          : `2026-12-09${time}`);
+      }
+    });
+
+    const themeControls = {
+      primary: byId('theme-primary'),
+      bg: byId('theme-bg'),
+      text: byId('theme-text'),
+      border: byId('theme-border'),
+      radius: byId('theme-radius')
+    };
+
+    function applyThemeVars() {
+      const radius = `${themeControls.radius.value}px`;
+      byId('theme-radius-value').textContent = radius;
+      picker.setThemeVars({
+        primary: themeControls.primary.value,
+        bg: themeControls.bg.value,
+        text: themeControls.text.value,
+        border: themeControls.border.value,
+        radius
+      });
+    }
+
+    Object.values(themeControls).forEach((control) => {
+      control.addEventListener('input', applyThemeVars);
+    });
+
+    byId('theme-reset').addEventListener('click', () => {
+      themeControls.primary.value = '#2563eb';
+      themeControls.bg.value = '#ffffff';
+      themeControls.text.value = '#0f172a';
+      themeControls.border.value = '#e2e8f0';
+      themeControls.radius.value = '12';
+      byId('theme-radius-value').textContent = '12px';
+      ['--bludate-primary', '--bludate-bg', '--bludate-text', '--bludate-border', '--bludate-radius'].forEach((property) => {
+        picker.popover.style.removeProperty(property);
+      });
+    });
+
+    byId('page-theme-toggle').addEventListener('click', () => {
+      const dark = document.documentElement.dataset.pageTheme !== 'dark';
+      document.documentElement.dataset.pageTheme = dark ? 'dark' : 'light';
+      byId('page-theme-toggle').textContent = dark ? 'Light preview' : 'Dark preview';
+    });
+
+    refreshInspector();
+  </script>
+</body>
+</html>
