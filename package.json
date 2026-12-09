@@ -1,0 +1,23 @@
+{
+  "name": "bludate",
+  "version": "0.1.0",
+  "description": "Zero-dependency, modular Jalali and Gregorian date, datetime, and date-range picker in Vanilla JavaScript.",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./style.css": "./src/ui/bludate.css"
+  },
+  "keywords": [
+    "jalali",
+    "persian",
+    "datepicker",
+    "gregorian",
+    "daterange",
+    "vanilla-js",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}
