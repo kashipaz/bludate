@@ -641,7 +641,14 @@
 
     function refreshInspector() {
       const result = picker.getDate();
-      const separator = picker.state.resolvedOptions.rangeSeparator || ' - ';
+      const resolved = picker.state.resolvedOptions;
+      const separator = resolved.rangeSeparator || ' - ';
+      const input = byId('date-input');
+      input.style.fontFamily = resolved.locale === 'fa'
+        ? '"Vazirmatn FD", ui-sans-serif, system-ui, sans-serif'
+        : 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      input.style.fontWeight = '600';
+      input.dir = resolved.rtl ? 'rtl' : 'ltr';
       byId('out-display').textContent = result ? result.display : '—';
       byId('out-output').textContent = result ? result.output : '—';
       byId('out-gregorian').textContent = formatPayloadField(result, 'gregorian', separator);

@@ -1,5 +1,39 @@
+@font-face {
+  font-family: "Vazirmatn FD";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/Vazirmatn-FD-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Vazirmatn FD";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/Vazirmatn-FD-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Vazirmatn FD";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/Vazirmatn-FD-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Vazirmatn FD";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/Vazirmatn-FD-Bold.woff2") format("woff2");
+}
+
 .bludate-popover {
-  --bludate-font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bludate-font-family-en: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bludate-font-family-fa: "Vazirmatn FD", var(--bludate-font-family-en);
+  --bludate-font-family: var(--bludate-font-family-en);
   --bludate-font-size: 14px;
   --bludate-radius: 12px;
   --bludate-cell-radius: 8px;
@@ -36,6 +70,14 @@
   pointer-events: none;
   transform: translateY(-4px);
   transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+
+.bludate-popover[data-locale="fa"] {
+  --bludate-font-family: var(--bludate-font-family-fa);
+}
+
+.bludate-popover[data-locale="en"] {
+  --bludate-font-family: var(--bludate-font-family-en);
 }
 
 .bludate-popover[data-theme="light"] {
@@ -162,7 +204,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: 8px;
-  font-weight: 650;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -184,8 +226,8 @@
 .bludate-weekday {
   padding: 4px 0;
   color: var(--bludate-text-muted);
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 12px;
+  font-weight: 600;
   text-align: center;
   user-select: none;
 }
@@ -210,7 +252,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--bludate-cell-radius);
-  font-weight: 550;
+  font-weight: 600;
   transition: background 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
 }
 
@@ -225,6 +267,7 @@
 
 .bludate-day.is-today {
   box-shadow: inset 0 0 0 1px var(--bludate-today-ring);
+  font-weight: 700;
 }
 
 .bludate-day.is-in-range {
@@ -248,6 +291,7 @@
   color: var(--bludate-primary-text);
   background: var(--bludate-primary);
   border-color: var(--bludate-primary);
+  font-weight: 700;
 }
 
 .bludate-day.is-selected.is-in-range,
@@ -282,7 +326,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--bludate-cell-radius);
-  font-weight: 550;
+  font-weight: 600;
   transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
@@ -296,6 +340,7 @@
   color: var(--bludate-primary);
   background: var(--bludate-primary-soft);
   border-color: var(--bludate-primary);
+  font-weight: 700;
 }
 
 .bludate-time {
@@ -319,7 +364,7 @@
   min-width: 44px;
   color: var(--bludate-text-muted);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .bludate-time-fields {
@@ -340,7 +385,7 @@
 .bludate-time-unit {
   color: var(--bludate-text-muted);
   font-size: 10px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -382,6 +427,7 @@
   border: 0;
   border-inline: 1px solid var(--bludate-border);
   text-align: center;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   outline: none;
 }
@@ -392,7 +438,7 @@
 
 .bludate-time-separator {
   color: var(--bludate-text-muted);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .bludate-footer {
@@ -412,7 +458,7 @@
   border: 1px solid var(--bludate-border);
   border-radius: 8px;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
   transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 

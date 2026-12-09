@@ -168,6 +168,7 @@ export function renderPopover(popoverEl, state) {
   popoverEl.setAttribute('data-mode', resolved.mode);
   popoverEl.setAttribute('data-view', state.viewMode);
   popoverEl.setAttribute('data-calendar', resolved.calendar);
+  popoverEl.setAttribute('data-locale', resolved.locale);
   popoverEl.setAttribute('aria-label', resolved.locale === 'fa' ? 'انتخاب تاریخ' : 'Choose date');
 
   let view = '';

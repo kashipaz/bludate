@@ -265,7 +265,9 @@ All visual tokens are CSS custom properties on `.bludate-popover`.
 
 | Variable | Purpose |
 | --- | --- |
-| `--bludate-font-family` | Popover font stack. |
+| `--bludate-font-family` | Active popover font stack. Defaults to the English stack. |
+| `--bludate-font-family-en` | Latin font stack used when the locale resolves to `en`. |
+| `--bludate-font-family-fa` | Persian font stack using bundled `Vazirmatn FD` with the English stack as fallback. |
 | `--bludate-font-size` | Base font size. |
 | `--bludate-radius` | Popover corner radius. |
 | `--bludate-cell-radius` | Day and control corner radius. |
@@ -283,11 +285,13 @@ All visual tokens are CSS custom properties on `.bludate-popover`.
 | `--bludate-today-ring` | Today indicator ring. |
 | `--bludate-disabled-text` | Disabled date text color. |
 
+Local `Vazirmatn FD` `.woff2` files are bundled in `src/ui/fonts/` and loaded through `@font-face`. They are automatically applied only when `locale` resolves to `fa`. English mode uses `--bludate-font-family-en` and avoids `Vazirmatn FD` glyph substitution on Latin digits.
+
 ### Frappe And ERPNext Mapping
 
 ```css
 .bludate-popover {
-  --bludate-font-family: var(--font-stack);
+  --bludate-font-family-en: var(--font-stack);
   --bludate-radius: var(--border-radius-md);
   --bludate-bg: var(--card-bg);
   --bludate-surface: var(--control-bg);
